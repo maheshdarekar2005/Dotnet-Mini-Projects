@@ -1,0 +1,27 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model UserLogin;
+<h1>Cookie Data</h1>
+
+@if (ViewBag.Email != null && ViewBag.Password != null)
+{
+    <h3>Email: @ViewBag.Email</h3>
+    <h3>Password: @ViewBag.Password</h3>
+}
+else
+{
+    <h3>No cookies found.</h3>
+}
+
+<a asp-action="Create">Go to Login</a>
+
+<h1>@ViewBag.CookieValue</h1>
+
+<form asp-controller="UserLogin" asp-action="Delete" method="post">
+    <button type="submit" class="btn btn-danger">
+        Delete Cookies
+    </button>
+</form>

@@ -1,0 +1,9 @@
+Q1. Using Web API complete following task
+Create class Employee having member Id, Name Email, Salary.
+Create Interface with Following Methods and implement in service class.
+List< Employee > GetAllEmployeer();
+ Employee GetEmployee(int id);
+Employee Delete(int id)
+Employee Update(int id, Employee e)
+
+Create Employee Controller and call methods from service class

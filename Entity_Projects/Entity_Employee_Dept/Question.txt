@@ -1,0 +1,3 @@
+Create a poco c;lass emp wioth member name id salary dept id 
+Create a poco class dept with deot id dept name 
+Create context class. Which will derive from DB context. And. Generate database in table. And complete. Insert. dispPlay. Display by employee ID. Display by employee name.  delete particular department ID.

@@ -1,0 +1,53 @@
+@{ ViewData["Title"] = "Privacy policy"; }
+<div class="eh-stack"><section class="eh-hero"><div><div class="eh-kicker">EmployeeHub / Privacy</div><h1>Your privacy matters.</h1><p>Understand how EmployeeHub collects, uses, stores and manages employee information.</p><button type="button" class="eh-btn eh-no-print" data-eh-print>Print policy</button></div><svg class="eh-art" viewBox="0 0 150 150" fill="none" aria-hidden="true"><path d="M75 12 133 33v39c0 35-58 65-58 65S17 107 17 72V33z" fill="#ffffff15" stroke="#c7d2fe" stroke-width="3"/><path d="m47 72 18 18 39-40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></section>
+<div class="eh-split" style="grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)"><aside class="eh-card eh-policy-nav eh-no-print"><h2>On this page</h2><a href="#overview">Privacy Overview</a><a href="#collection">Information We Collect</a><a href="#usage">How We Use Information</a><a href="#storage">Data Storage and Retention</a><a href="#security">Data Security</a><a href="#rights">Employee Information Rights</a><a href="#sharing">Data Sharing and Access</a><a href="#updates">Changes to This Policy</a><hr class="eh-divider"/><a asp-action="Index">Return to home</a></aside><div class="eh-stack eh-policy"><section class="eh-card" id="overview">
+<h2>Privacy Overview</h2>
+<p>EmployeeHub is an employee management application designed to simplify employee registration, department assignment and employee record management.</p>
+<p>This page describes the types of employee information handled by the application and the intended purposes of processing that information.</p>
+<div class="eh-alert">This application is currently intended for educational and demonstration purposes. Use fictional employee records when testing the application.</div>
+</section>
+<section class="eh-card" id="collection">
+<h2>Information We Collect</h2>
+<p>The employee registration process handles the following information:</p>
+<h3>Employee Name</h3>
+<p>Full name used to identify employee records.</p>
+<h3>Email Address</h3>
+<p>Email information associated with an employee profile.</p>
+<h3>Employee ID</h3>
+<p>Unique identifier used to identify an employee in the database.</p>
+<h3>Department Information</h3>
+<p>Department name and department identifier associated with the employee.</p>
+</section>
+<section class="eh-card" id="usage">
+<h2>How We Use Information</h2>
+<p>Employee information is processed to support the following application functions:</p>
+<ul><li>Creating new employee profiles.</li><li>Viewing and searching employee records.</li><li>Updating employee information.</li><li>Managing department assignments.</li><li>Displaying employee details and profiles.</li><li>Removing employee records when appropriate.</li></ul>
+</section>
+<section class="eh-card" id="storage">
+<h2>Data Storage and Retention</h2>
+<p>EmployeeHub uses a MySQL relational database to store employee and department records.</p>
+<p>Database operations are performed using Entity Framework Core through the ASP.NET Core application.</p>
+<ul><li>Employee records are stored in the employees table.</li><li>Department records are stored in the departments table.</li><li>Employee and department records are associated using foreign keys.</li><li>Retention and backup policies should be established before production use.</li></ul>
+</section>
+<section class="eh-card" id="security">
+<h2>Data Security</h2>
+<p>Protecting employee information is an important part of application development. A production deployment should implement appropriate security controls.</p>
+<ul><li>Authentication and role-based authorization.</li><li>HTTPS for protected network communication.</li><li>Secure management of database credentials.</li><li>Server-side input validation.</li><li>Protection against unauthorized modification and deletion of records.</li><li>Appropriate database backups and monitoring.</li></ul>
+<div class="eh-alert">Do not enter confidential or real employee information into a demonstration environment unless suitable security controls are in place.</div>
+</section>
+<section class="eh-card" id="rights">
+<h2>Employee Information Rights</h2>
+<p>In a production environment, employees should have an appropriate process for managing concerns about their personal information.</p>
+<ul><li>Request access to their information.</li><li>Request correction of inaccurate records.</li><li>Request deletion where applicable.</li><li>Raise concerns about the handling of their information.</li></ul>
+</section>
+<section class="eh-card" id="sharing">
+<h2>Data Sharing and Access</h2>
+<p>Employee information is intended for employee management and administrative purposes.</p>
+<p>Before production deployment, access should be restricted to authorized users, and any external data sharing arrangements should be clearly documented.</p>
+</section>
+<section class="eh-card" id="updates">
+<h2>Changes to This Policy</h2>
+<p>This privacy notice may be updated as EmployeeHub introduces new functionality or changes its data handling practices.</p>
+<p>The application administrator should review this policy before using EmployeeHub to process real employee information.</p>
+</section></div></div></div>
+<style>@@media(max-width:1000px){.eh-main .eh-split[style]{grid-template-columns:1fr!important}}</style>

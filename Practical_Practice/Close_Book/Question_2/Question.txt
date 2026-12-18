@@ -1,0 +1,19 @@
+Q1. Create  Console Appplication for Capgemini_HR._DEPT
+Create an  abstract class Employee having member
+a. Id [ Let your application generate id, it is readonly] 
+b. Name [write getter, setter MethodGive Validation Length of  name can not be less then 2 and greater then 15]
+c. Salary [write getter , setter, you can not set value  outside class other than child class]
+d. NetSalary [write getter , setter, you can not set value  outside class other than child class]
+It has two methods
+1. public abstract double  GiveBonus(double amt);
+2. public void  CalculateSalary(double amt) {}This method will deduct 10% TDS and retun tax amount and set NetSalary
+Create two child class  permanentemployee  and Contractemployee.
+When user get bonus they should get SMS and EMAIL about bonus given  and final mount of  salary. 
+When you run application it should display name of Company.
+ Create Array of Employee class and store child Object All employee will have initial salary 20000.
+DO Transaction.  Call method CalculateSalary and deduct 10% of salary and set netsalary.
+Call givebounus method ensure no one will get bonus more then 5000/-
+Permanent employee get bonus plus 3% incentive. Let this method return amount of bonus and also increase NetSalary
+Declare TDS as public static
+Where ever data is not valid throw exception.
+Ensure your application handle all necessary exception

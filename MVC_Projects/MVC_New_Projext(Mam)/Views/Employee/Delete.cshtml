@@ -1,0 +1,37 @@
+@using System
+@using System.Linq
+@model Employee
+@{
+    ViewData["Title"] = "Delete employee";
+    var name = string.IsNullOrWhiteSpace(Model?.Name)?"Unnamed employee":Model!.Name;
+    var email = string.IsNullOrWhiteSpace(Model?.Email)?"Not provided":Model!.Email;
+    var department = Model?.Department?.DepartmentName ?? "Department unavailable";
+    var initials = string.Concat(name.Split(' ',StringSplitOptions.RemoveEmptyEntries).Take(2).Select(w=>char.ToUpperInvariant(w[0])));
+}
+<div class="eh-stack">
+    <div class="eh-row eh-between"><div><div class="eh-kicker">People operations / Danger zone</div><h1>Delete employee</h1><p class="eh-muted">Review the record before confirming a destructive operation.</p></div><a asp-action="Index" class="eh-btn eh-no-print">Back to directory</a></div>
+    @if(Model != null){
+        <div class="eh-split">
+            <section class="eh-card eh-reveal"><h2>Confirm employee record</h2><dl class="eh-record">
+                <dt>Employee ID</dt><dd class="eh-row eh-between"><span class="eh-mono">EMP-@(Model.Id.ToString("D3"))</span></dd>
+                <dt>Full name</dt><dd>@name</dd>
+                <dt>Email address</dt><dd class="eh-row eh-between"><span>@email</span></dd>
+                <dt>Department</dt><dd>@department</dd>
+                <dt>Department ID</dt><dd class="eh-row eh-between"><span>@Model.DepartmentId</span></dd>
+            </dl><form asp-controller="Employee" asp-action="Delete" asp-route-id="@Model.Id" method="post" asp-antiforgery="true" id="ehDeleteForm" style="margin-top:22px">
+    <input type="hidden" asp-for="Id"/>
+    <div asp-validation-summary="All" role="alert"></div>
+    <div class="eh-alert"><div class="eh-row"><svg class="eh-icon" aria-hidden="true"><use href="#eh-warning"/></svg><strong>Permanent deletion</strong></div><p style="margin-top:8px">If the database operation succeeds, this employee will be removed. There is no undo feature in this interface.</p></div>
+    <label class="eh-row" style="align-items:flex-start;margin:20px 0"><input type="checkbox" id="ehDeleteConfirm" name="confirmDeletion" value="true" required/><span>I understand and want to delete <strong>@name</strong>.</span></label>
+    <p id="ehDeleteStatus" class="eh-muted" role="status" style="margin-bottom:16px">Confirm before submitting the deletion.</p>
+    <div class="eh-form-actions"><a asp-action="Index" class="eh-btn">Cancel</a><a asp-action="Details" asp-route-id="@Model.Id" class="eh-btn">View profile</a><button type="submit" id="ehDeleteButton" class="eh-btn eh-danger"><svg class="eh-icon"><use href="#eh-trash"/></svg>Delete employee</button></div>
+</form></section>
+            <aside class="eh-stack"><section class="eh-card eh-profile eh-reveal"><div class="eh-cover"></div><div class="eh-avatar eh-avatar-lg" aria-hidden="true">@initials</div><h2>@name</h2><p class="eh-muted eh-mono">EMP-@(Model.Id.ToString("D3"))</p><hr class="eh-divider"/><span class="eh-chip">@department</span><p class="eh-muted" style="margin-top:14px">@(Model.Department!=null?"Department information available":"Department navigation data not loaded")</p></section><section class="eh-card"><h2>Before you continue</h2><p class="eh-muted">Verify the employee ID and name. The checkbox protects against accidental submission in the browser; the server remains responsible for authorization and validation.</p></section></aside>
+        </div>
+    }else{<section class="eh-card eh-empty"><svg class="eh-icon"><use href="#eh-search"/></svg><h2>Employee unavailable</h2><p class="eh-muted">The requested record was not supplied.</p><a asp-action="Index" class="eh-btn">Return to directory</a></section>}
+</div>
+@section Scripts {
+<script>
+(()=>{const form=document.getElementById('ehDeleteForm');if(!form)return;const check=document.getElementById('ehDeleteConfirm'),button=document.getElementById('ehDeleteButton'),status=document.getElementById('ehDeleteStatus'),original=button.innerHTML;let sending=false;function update(){button.disabled=!check.checked||sending;status.textContent=sending?'Submitting deletion request…':check.checked?'Ready to submit deletion.':'Confirm before submitting the deletion.'}check.addEventListener('change',update);form.addEventListener('submit',e=>{if(!check.checked||sending){e.preventDefault();return}sending=true;button.replaceChildren();const spin=document.createElement('span');spin.className='eh-spinner';button.append(spin,document.createTextNode(' Deleting…'));form.setAttribute('aria-busy','true');update()});window.addEventListener('pageshow',()=>{sending=false;check.checked=false;button.innerHTML=original;form.removeAttribute('aria-busy');update()});update()})();
+</script>
+}

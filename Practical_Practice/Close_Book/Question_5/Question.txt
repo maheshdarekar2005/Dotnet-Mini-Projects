@@ -1,0 +1,11 @@
+Q1. Using Web API complete following task
+Create class Member having property Id, Name Email.
+Create Interface with Following Methods and implement in service class.
+List< Member > GetAllMember();
+ Members GetMember(int id);
+Member Delete(int id)
+Member Update(int id, Member member)
+Create Members Controller and call methods from service class
+You don’t need Postman as Get method will work in Browser.
+
+    

@@ -1,0 +1,11 @@
+@RestApi_CRUD_HostAddress = http://localhost:5054
+
+GET {{RestApi_CRUD_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{RestApi_CRUD_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,24 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    string? Current(string c, string a) => string.Equals(controller,c,System.StringComparison.OrdinalIgnoreCase) && string.Equals(action,a,System.StringComparison.OrdinalIgnoreCase) ? "page" : null;
+}
+<aside id="ehSidebar" class="eh-sidebar eh-no-print" aria-label="Workspace navigation">
+    <a class="eh-brand" asp-area="" asp-controller="Home" asp-action="Index"><span class="eh-logo"><svg class="eh-icon" aria-hidden="true"><use href="#eh-users"/></svg></span><span class="eh-brand-copy"><strong>EmployeeHub</strong><small>HORIZON / V10</small></span></a>
+    <nav class="eh-nav" aria-label="Main navigation">
+        <div class="eh-nav-label">Workspace</div>
+        <a asp-area="" asp-controller="Home" asp-action="Index" aria-current="@Current("Home","Index")" title="Overview" data-eh-command data-eh-label="Home dashboard" data-eh-search="home dashboard overview workspace"><svg class="eh-icon" aria-hidden="true"><use href="#eh-home"/></svg><span class="eh-nav-text">Overview</span></a>
+        <a asp-area="" asp-controller="Employee" asp-action="Index" aria-current="@Current("Employee","Index")" title="Employee directory" data-eh-command data-eh-label="Employee directory" data-eh-search="employees directory manage list"><svg class="eh-icon" aria-hidden="true"><use href="#eh-users"/></svg><span class="eh-nav-text">Employees</span></a>
+        <a asp-area="" asp-controller="Employee" asp-action="Create" aria-current="@Current("Employee","Create")" title="Add employee" data-eh-command data-eh-label="Add employee" data-eh-search="create add register employee"><svg class="eh-icon" aria-hidden="true"><use href="#eh-plus"/></svg><span class="eh-nav-text">Add employee</span></a>
+        <a asp-area="" asp-controller="Employee" asp-action="Dispview" aria-current="@Current("Employee","Dispview")" title="Team gallery" data-eh-command data-eh-label="Team gallery" data-eh-search="gallery team employee profiles"><svg class="eh-icon" aria-hidden="true"><use href="#eh-grid"/></svg><span class="eh-nav-text">Team gallery</span></a>
+        <a asp-area="" asp-controller="Employee" asp-action="DisplayView" aria-current="@Current("Employee","DisplayView")" title="Record list" data-eh-command data-eh-label="Record list" data-eh-search="employee records display list"><svg class="eh-icon" aria-hidden="true"><use href="#eh-chart"/></svg><span class="eh-nav-text">Record list</span></a>
+    </nav>
+    <nav class="eh-nav eh-nav-bottom" aria-label="Preferences and information">
+        <div class="eh-nav-label">Preferences</div><button type="button" data-eh-open="sgStudio" data-eh-command data-eh-label="Visual studio" data-eh-search="wallpaper graphics effects visual studio" title="Visual studio"><svg class="eh-icon" aria-hidden="true"><use href="#eh-settings"/></svg><span class="eh-nav-text">Visual studio</span></button>
+        <button type="button" data-eh-open="ehAppearance" data-eh-command data-eh-label="Appearance settings" data-eh-search="appearance theme settings color motion" title="Appearance"><svg class="eh-icon" aria-hidden="true"><use href="#eh-settings"/></svg><span class="eh-nav-text">Appearance</span></button>
+        <button type="button" data-eh-open="ehShortcuts" data-eh-command data-eh-label="Keyboard shortcuts" data-eh-search="help keyboard shortcuts" title="Keyboard shortcuts"><svg class="eh-icon" aria-hidden="true"><use href="#eh-search"/></svg><span class="eh-nav-text">Shortcuts</span></button>
+        <button type="button" id="ehFullscreen" title="Toggle fullscreen"><svg class="eh-icon" aria-hidden="true"><use href="#eh-grid"/></svg><span class="eh-nav-text">Fullscreen</span></button>
+        <a asp-area="" asp-controller="Home" asp-action="Privacy" aria-current="@Current("Home","Privacy")" data-eh-command data-eh-label="Privacy policy" data-eh-search="privacy policy information" title="Privacy"><svg class="eh-icon" aria-hidden="true"><use href="#eh-shield"/></svg><span class="eh-nav-text">Privacy</span></a>
+        <div class="eh-nav-label">MVC · EF Core · MySQL</div>
+    </nav>
+</aside>

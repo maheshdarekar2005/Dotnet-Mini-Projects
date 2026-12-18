@@ -1,0 +1,30 @@
+@using System
+@using System.Linq
+@model Employee
+@{
+    ViewData["Title"] = "Employee profile";
+    var name = string.IsNullOrWhiteSpace(Model?.Name)?"Unnamed employee":Model!.Name;
+    var email = string.IsNullOrWhiteSpace(Model?.Email)?"Not provided":Model!.Email;
+    var department = Model?.Department?.DepartmentName ?? "Department unavailable";
+    var initials = string.Concat(name.Split(' ',StringSplitOptions.RemoveEmptyEntries).Take(2).Select(w=>char.ToUpperInvariant(w[0])));
+}
+<div class="eh-stack">
+    <div class="eh-row eh-between"><div><div class="eh-kicker">People operations / Profile</div><h1>Employee profile</h1><p class="eh-muted">Review personal information and department assignment.</p></div><a asp-action="Index" class="eh-btn eh-no-print">Back to directory</a></div>
+    @if(Model != null){
+        <div class="eh-split">
+            <section class="eh-card eh-reveal"><h2>Personal and organizational information</h2><dl class="eh-record">
+                <dt>Employee ID</dt><dd class="eh-row eh-between"><span class="eh-mono">EMP-@(Model.Id.ToString("D3"))</span><button type="button" class="eh-btn eh-no-print" data-eh-copy="@Model.Id">Copy ID</button></dd>
+                <dt>Full name</dt><dd>@name</dd>
+                <dt>Email address</dt><dd class="eh-row eh-between"><span>@email</span>@if(!string.IsNullOrWhiteSpace(Model.Email)){<button type="button" class="eh-btn eh-no-print" data-eh-copy="@Model.Email">Copy</button>}</dd>
+                <dt>Department</dt><dd>@department</dd>
+                <dt>Department ID</dt><dd class="eh-row eh-between"><span>@Model.DepartmentId</span><button type="button" class="eh-btn eh-no-print" data-eh-copy="@Model.DepartmentId">Copy ID</button></dd>
+            </dl><div class="eh-form-actions eh-no-print" style="margin-top:22px"><a asp-action="Edit" asp-route-id="@Model.Id" class="eh-btn eh-primary"><svg class="eh-icon"><use href="#eh-edit"/></svg>Edit profile</a><button type="button" class="eh-btn" data-eh-print><svg class="eh-icon"><use href="#eh-print"/></svg>Print profile</button><a asp-action="Dispview" class="eh-btn">Team gallery</a></div></section>
+            <aside class="eh-stack"><section class="eh-card eh-profile eh-reveal"><div class="eh-cover"></div><div class="eh-avatar eh-avatar-lg" aria-hidden="true">@initials</div><h2>@name</h2><p class="eh-muted eh-mono">EMP-@(Model.Id.ToString("D3"))</p><hr class="eh-divider"/><span class="eh-chip">@department</span><p class="eh-muted" style="margin-top:14px">@(Model.Department!=null?"Department information available":"Department navigation data not loaded")</p></section><section class="sg-identity eh-spotlight eh-reveal" id="sgIdentity" data-name="@name" data-email="@Model.Email" data-department="@department" data-id="@Model.Id"><span class="eh-kicker">DIGITAL EMPLOYEE IDENTITY</span><span class="eh-avatar eh-avatar-lg">@initials</span><strong>@name</strong><span class="eh-mono">EMP-@(Model.Id.ToString("D3"))</span><span class="eh-chip">@department</span><div class="eh-row eh-no-print"><button type="button" class="eh-btn" id="sgIdentityDownload">Download contact vCard</button><button type="button" class="eh-btn" id="sgProfileLink">Copy profile URL</button><button type="button" class="eh-btn" id="sgIdentityTurn">Rotate card</button></div></section><section class="eh-card"><h2>Quick actions</h2><div class="eh-stack" style="--space:10px"><a asp-action="Edit" asp-route-id="@Model.Id" class="eh-btn">Update employee</a><a asp-action="Delete" asp-route-id="@Model.Id" class="eh-btn" style="color:var(--danger)">Review deletion</a><a asp-action="Index" class="eh-btn">Open directory</a></div></section></aside>
+        </div>
+    }else{<section class="eh-card eh-empty"><svg class="eh-icon"><use href="#eh-search"/></svg><h2>Employee unavailable</h2><p class="eh-muted">The requested record was not supplied.</p><a asp-action="Index" class="eh-btn">Return to directory</a></section>}
+</div>
+
+
+@section Scripts {<script>
+(()=>{const card=document.getElementById('sgIdentity');if(!card)return;const hub=window.EmployeeHub,escape=v=>String(v||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');document.getElementById('sgIdentityDownload').onclick=()=>{const lines=['BEGIN:VCARD','VERSION:3.0','FN:'+escape(card.dataset.name),'ORG:'+escape(card.dataset.department)];if(card.dataset.email)lines.push('EMAIL:'+escape(card.dataset.email));lines.push('END:VCARD');hub.download('employee-'+card.dataset.id+'.vcf',lines.join('\r\n'),'text/vcard;charset=utf-8')};document.getElementById('sgProfileLink').onclick=()=>hub.copy(location.href);document.getElementById('sgIdentityTurn').onclick=()=>{if(document.documentElement.dataset.motion==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;card.animate([{transform:'perspective(900px) rotateY(0deg)'},{transform:'perspective(900px) rotateY(180deg)'},{transform:'perspective(900px) rotateY(360deg)'}],{duration:850,easing:'cubic-bezier(.2,.7,.3,1)'})}})();
+</script>}
